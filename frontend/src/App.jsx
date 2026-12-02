@@ -59,10 +59,12 @@ function App() {
     try {
       const r = await fetch(`${API}/reports/monthly-trend`);
       const data = await r.json();
+      console.log(data)
       const series = data.monthly_series.map((row) => ({
         month: row.month,
         total: row.total,
       }));
+      console.log(series)
       setTrendData(series);
     } catch (e) {
       setChartError(String(e.message || e));
@@ -102,6 +104,14 @@ function App() {
   const addExpense = async (e) => {
     e.preventDefault();
     setMsg("");
+    if (!form.amount.trim()) {
+  setMsg("Amount is required");
+  return;
+  if (!form.expense_date) {
+  setMsg("Date is required");
+  return;
+}
+}
     const dateStr =
       form.expense_date ||
       new Date().toISOString().slice(0, 10);
