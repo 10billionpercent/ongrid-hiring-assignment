@@ -141,7 +141,7 @@ function App() {
     loadTrend();
   };
 
-  const pageTotal = expenses.reduce((a, e) => a + e.amount, 0);
+  const pageTotal = expenses.reduce((a, e) => a + Number(e.amount), 0);
   const totalPages = Math.max(1, Math.floor(total / perPage));
 
   return (
@@ -250,7 +250,7 @@ function App() {
           </div>
         </div>
         <p className="muted">
-          Sum on this page (strings): <strong>{String(pageTotal)}</strong>
+          Sum on this page: <strong>{String(pageTotal)}</strong>
         </p>
         <div className="chart-wrap">
           <ResponsiveContainer width="100%" height="100%">
